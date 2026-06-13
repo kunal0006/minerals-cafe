@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Minerals Cafe — Sector 104, Noida</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=DM+Sans:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'DM Sans',sans-serif; background:#0f2318; color:#F5EFE0; overflow-x:hidden; }
+
+/* NAV */
+nav.mc-nav {
+  position:sticky; top:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 40px;
+  background:rgba(15,35,24,0.95);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(200,146,42,0.2);
+}
+.mc-logo { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:#C8922A; letter-spacing:2px; }
+.mc-nav-links { display:flex; gap:24px; align-items:center; }
+.mc-nav-links a { font-size:13px; color:#A8BFA8; text-decoration:none; letter-spacing:0.5px; transition:color 0.2s; }
+.mc-nav-links a:hover { color:#F5EFE0; }
+.mc-btn-nav { background:#C8922A; color:#0f2318; border:none; padding:9px 20px; border-radius:4px; font-size:12px; font-weight:500; cursor:pointer; font-family:'DM Sans',sans-serif; letter-spacing:0.5px; }
+
+/* HERO */
+.mc-hero {
+  position:relative; min-height:580px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:80px 40px; overflow:hidden;
+}
+.mc-hero-bg { position:absolute; inset:0; background:linear-gradient(160deg,#0f2318 0%,#1B3A2D 50%,#0f2318 100%); }
+#heroCanvas { position:absolute; inset:0; width:100%; height:100%; opacity:0.6; }
+.mc-hero-content { position:relative; z-index:2; max-width:640px; }
+.mc-eyebrow { font-size:11px; letter-spacing:4px; color:#C8922A; text-transform:uppercase; margin-bottom:18px; }
+.mc-hero h1 { font-family:'Playfair Display',serif; font-size:56px; font-weight:700; line-height:1.15; color:#F5EFE0; margin-bottom:18px; }
+.mc-hero h1 span { color:#C8922A; }
+.mc-hero-sub { font-size:16px; color:#A8BFA8; line-height:1.7; margin-bottom:36px; max-width:460px; margin-left:auto; margin-right:auto; }
+.mc-hero-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+.mc-btn-primary { background:#C8922A; color:#0f2318; border:none; padding:14px 32px; border-radius:4px; font-size:14px; font-weight:500; cursor:pointer; font-family:'DM Sans',sans-serif; letter-spacing:0.5px; transition:transform 0.15s,background 0.2s; }
+.mc-btn-primary:hover { background:#d9a43b; transform:translateY(-2px); }
+.mc-btn-outline { background:transparent; color:#F5EFE0; border:1px solid rgba(245,239,224,0.3); padding:14px 32px; border-radius:4px; font-size:14px; cursor:pointer; font-family:'DM Sans',sans-serif; letter-spacing:0.5px; transition:border-color 0.2s; }
+.mc-btn-outline:hover { border-color:#C8922A; color:#C8922A; }
+.mc-hero-stats { display:flex; gap:40px; justify-content:center; margin-top:44px; flex-wrap:wrap; }
+.mc-stat-num { font-family:'Playfair Display',serif; font-size:30px; font-weight:600; color:#C8922A; }
+.mc-stat-label { font-size:11px; color:#A8BFA8; letter-spacing:1.5px; margin-top:4px; text-transform:uppercase; }
+
+/* BADGES */
+.mc-badges {
+  background:#1B3A2D; padding:32px 40px;
+  display:flex; justify-content:center; gap:40px; flex-wrap:wrap;
+  border-top:1px solid rgba(200,146,42,0.15);
+  border-bottom:1px solid rgba(200,146,42,0.15);
+}
+.mc-badge-item { display:flex; align-items:center; gap:12px; }
+.mc-badge-icon { width:40px; height:40px; border-radius:50%; background:rgba(200,146,42,0.15); display:flex; align-items:center; justify-content:center; font-size:18px; }
+.mc-badge-text { font-size:13px; color:#A8BFA8; }
+.mc-badge-text strong { color:#F5EFE0; font-weight:500; display:block; font-size:14px; }
+
+/* STUDENT OFFER */
+.mc-offer {
+  background:#C8922A; padding:28px 40px;
+  display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
+}
+.mc-offer-left { display:flex; align-items:center; gap:18px; }
+.mc-offer-badge { background:#0f2318; color:#C8922A; font-family:'Playfair Display',serif; font-size:26px; font-weight:700; padding:10px 18px; border-radius:4px; white-space:nowrap; }
+.mc-offer-title { font-size:18px; font-weight:500; color:#0f2318; }
+.mc-offer-sub { font-size:13px; color:rgba(15,35,24,0.7); margin-top:4px; }
+.mc-btn-dark { background:#0f2318; color:#C8922A; border:none; padding:12px 24px; border-radius:4px; font-size:13px; font-weight:500; cursor:pointer; font-family:'DM Sans',sans-serif; letter-spacing:0.5px; white-space:nowrap; }
+
+/* SECTIONS */
+.mc-section { padding:72px 40px; }
+.mc-section-header { text-align:center; margin-bottom:44px; }
+.mc-section-eyebrow { font-size:10px; letter-spacing:4px; color:#C8922A; text-transform:uppercase; margin-bottom:12px; }
+.mc-section-title { font-family:'Playfair Display',serif; font-size:36px; font-weight:600; color:#F5EFE0; }
+
+/* MENU GRID */
+.mc-menu-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:20px; max-width:1100px; margin:0 auto; }
+.mc-card {
+  background:#1B3A2D; border-radius:10px; overflow:hidden;
+  border:1px solid rgba(200,146,42,0.15);
+  transition:transform 0.3s,border-color 0.3s,box-shadow 0.3s; cursor:pointer;
+  transform-style:preserve-3d;
+}
+.mc-card:hover { transform:translateY(-6px) rotateX(3deg); border-color:rgba(200,146,42,0.6); box-shadow:0 20px 40px rgba(0,0,0,0.4); }
+.mc-card img { width:100%; height:155px; object-fit:cover; display:block; }
+.mc-card-body { padding:16px; }
+.mc-card-tag { font-size:10px; letter-spacing:2px; color:#C8922A; text-transform:uppercase; margin-bottom:5px; }
+.mc-card-name { font-family:'Playfair Display',serif; font-size:17px; color:#F5EFE0; font-weight:600; }
+.mc-card-desc { font-size:12px; color:#A8BFA8; margin-top:5px; line-height:1.5; }
+
+/* CRYSTALS */
+.mc-crystals { background:#132d1e; padding:72px 40px; text-align:center; position:relative; overflow:hidden; }
+#crystalCanvas { width:100%; height:300px; display:block; margin-top:20px; }
+
+/* REVIEWS */
+.mc-reviews { background:#1B3A2D; padding:72px 40px; }
+.mc-reviews-overall { text-align:center; margin-bottom:40px; }
+.mc-big-rating { font-family:'Playfair Display',serif; font-size:68px; font-weight:700; color:#C8922A; line-height:1; }
+.mc-stars { color:#C8922A; font-size:24px; margin:10px 0; letter-spacing:3px; }
+.mc-review-count { font-size:14px; color:#A8BFA8; }
+.mc-reviews-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:20px; max-width:860px; margin:0 auto; }
+.mc-review-card { background:#0f2318; border-radius:10px; padding:22px; border:1px solid rgba(200,146,42,0.15); transition:border-color 0.2s; }
+.mc-review-card:hover { border-color:rgba(200,146,42,0.35); }
+.mc-reviewer { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+.mc-avatar { width:40px; height:40px; border-radius:50%; background:rgba(200,146,42,0.2); display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:500; color:#C8922A; flex-shrink:0; }
+.mc-reviewer-name { font-size:14px; font-weight:500; color:#F5EFE0; }
+.mc-reviewer-meta { font-size:11px; color:#A8BFA8; }
+.mc-review-stars { color:#C8922A; font-size:14px; margin-bottom:10px; }
+.mc-review-text { font-size:13px; color:#A8BFA8; line-height:1.6; font-style:italic; }
+
+/* VISIT */
+.mc-visit { padding:72px 40px; }
+.mc-visit-grid { display:grid; grid-template-columns:1fr 1fr; gap:40px; max-width:760px; margin:0 auto; }
+@media(max-width:600px){ .mc-visit-grid{ grid-template-columns:1fr; } .mc-hero h1{ font-size:36px; } }
+.mc-info-row { display:flex; align-items:flex-start; gap:14px; padding:16px 0; border-bottom:1px solid rgba(200,146,42,0.1); }
+.mc-info-icon { color:#C8922A; font-size:18px; margin-top:2px; flex-shrink:0; }
+.mc-info-label { font-size:10px; color:#A8BFA8; text-transform:uppercase; letter-spacing:1.5px; }
+.mc-info-val { font-size:14px; color:#F5EFE0; margin-top:3px; line-height:1.5; }
+.mc-cta-block { display:flex; flex-direction:column; gap:14px; justify-content:center; }
+.mc-cta-btn { display:block; text-align:center; padding:16px 22px; border-radius:4px; font-size:14px; font-weight:500; cursor:pointer; font-family:'DM Sans',sans-serif; letter-spacing:0.5px; border:1px solid transparent; text-decoration:none; transition:all 0.2s; }
+.mc-cta-zomato { background:rgba(200,146,42,0.1); color:#C8922A; border-color:rgba(200,146,42,0.3); }
+.mc-cta-zomato:hover { background:rgba(200,146,42,0.22); }
+.mc-cta-reserve { background:#C8922A; color:#0f2318; }
+.mc-cta-reserve:hover { background:#d9a43b; }
+.mc-cta-call { background:transparent; color:#A8BFA8; border-color:rgba(168,191,168,0.3); }
+.mc-cta-call:hover { color:#F5EFE0; border-color:rgba(245,239,224,0.4); }
+
+/* FOOTER */
+footer { background:#0a1a10; padding:32px 40px; display:flex; align-items:center; justify-content:space-between; border-top:1px solid rgba(200,146,42,0.15); flex-wrap:wrap; gap:14px; }
+.mc-footer-logo { font-family:'Playfair Display',serif; font-size:20px; color:#C8922A; font-weight:700; letter-spacing:2px; }
+.mc-footer-tagline { font-size:12px; color:#A8BFA8; margin-top:4px; }
+.mc-footer-right { font-size:12px; color:rgba(168,191,168,0.5); text-align:right; line-height:1.6; }
+
+/* REVEAL */
+.reveal { opacity:0; transform:translateY(24px); transition:opacity 0.7s,transform 0.7s; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+<nav class="mc-nav">
+<div class="mc-logo">MINERALS</div>
+<div class="mc-nav-links">
+<a href="#menu">Menu</a>
+<a href="#about">About</a>
+<a href="#reviews">Reviews</a>
+<a href="#visit">Visit</a>
+<button class="mc-btn-nav">Reserve a Table</button>
+</div>
+</nav>
+<section class="mc-hero">
+<div class="mc-hero-bg"></div>
+<canvas id="heroCanvas"></canvas>
+<div class="mc-hero-content">
+<p class="mc-eyebrow">Sector 104, Noida  ·  Starling Mall</p>
+<h1>One Table.<br/><span>Many Cuisines.</span><br/>Endless Smiles.</h1>
+<p class="mc-hero-sub">Clean ingredients, no palm oil, no ajinomoto. A space for everyone — cozy, inclusive, and truly delicious.</p>
+<div class="mc-hero-btns">
+<button class="mc-btn-primary">Reserve a Table</button>
+<button class="mc-btn-outline">View Menu</button>
+</div>
+<div class="mc-hero-stats">
+<div class="mc-stat"><div class="mc-stat-num">4.7★</div><div class="mc-stat-label">Google Rating</div></div>
+<div class="mc-stat"><div class="mc-stat-num">1,015</div><div class="mc-stat-label">Reviews</div></div>
+<div class="mc-stat"><div class="mc-stat-num">12 AM</div><div class="mc-stat-label">Open Until</div></div>
+</div>
+</div>
+</section>
+<div class="mc-badges reveal" id="about">
+<div class="mc-badge-item"><div class="mc-badge-icon">🌿</div><div class="mc-badge-text"><strong>Clean Ingredients</strong>No palm oil · No ajinomoto</div></div>
+<div class="mc-badge-item"><div class="mc-badge-icon">♀</div><div class="mc-badge-text"><strong>Women-Owned</strong>Founded by Saumya</div></div>
+<div class="mc-badge-item"><div class="mc-badge-icon">🏳️‍🌈</div><div class="mc-badge-text"><strong>Inclusive Space</strong>LGBTQ+ friendly</div></div>
+</div>
+<div class="mc-offer reveal">
+<div class="mc-offer-left">
+<div class="mc-offer-badge">50% OFF</div>
+<div>
+<div class="mc-offer-title">🎓 Student Days — Show your Student ID</div>
+<div class="mc-offer-sub">Valid Mon–Sun  ·  11 AM – 8 PM  ·  All items</div>
+</div>
+</div>
+<button class="mc-btn-dark">Claim Offer</button>
+</div>
+<section class="mc-section reveal" id="menu">
+<div class="mc-section-header">
+<p class="mc-section-eyebrow">What We Serve</p>
+<h2 class="mc-section-title">Menu Highlights</h2>
+</div>
+<div class="mc-menu-grid">
+<div class="mc-card"><img alt="Burrito Bowl" src="./src/assets/images/burrito_bowl.jpg"/><div class="mc-card-body"><div class="mc-card-tag">Mexican</div><div class="mc-card-name">Burrito Bowl</div><div class="mc-card-desc">Grains, fresh salsa, sour cream &amp; guac</div></div></div>
+<div class="mc-card"><img alt="Pesto Spaghetti" src="./src/assets/images/pesto_spaghetti.jpg"/><div class="mc-card-body"><div class="mc-card-tag">Pasta</div><div class="mc-card-name">Pesto Spaghetti</div><div class="mc-card-desc">Basil pesto, parmesan, cherry tomatoes</div></div></div>
+<div class="mc-card"><img alt="Avocado Toast" src="./src/assets/images/avocado_toast.jpg"/><div class="mc-card-body"><div class="mc-card-tag">Brunch</div><div class="mc-card-name">Avocado Toast</div><div class="mc-card-desc">Sourdough, smashed avo, poached egg</div></div></div>
+<div class="mc-card"><img alt="Red Thai Curry" src="./src/assets/images/red_thai_curry.jpg"/><div class="mc-card-body"><div class="mc-card-tag">Asian</div><div class="mc-card-name">Red Thai Curry</div><div class="mc-card-desc">Coconut milk, lemongrass, jasmine rice</div></div></div>
+<div class="mc-card"><img alt="Cappuccino" src="./src/assets/images/cappuccino.jpg"/><div class="mc-card-body"><div class="mc-card-tag">Coffee</div><div class="mc-card-name">Cappuccino</div><div class="mc-card-desc">Single origin espresso, velvety microfoam</div></div></div>
+<div class="mc-card"><img alt="Waffles" src="./src/assets/images/waffles.jpg"/><div class="mc-card-body"><div class="mc-card-tag">Dessert</div><div class="mc-card-name">Waffles</div><div class="mc-card-desc">Belgian waffles, maple syrup, fresh berries</div></div></div>
+</div>
+</section>
+<section class="mc-crystals reveal">
+<div class="mc-section-header">
+<p class="mc-section-eyebrow">The Vibe</p>
+<h2 class="mc-section-title">Feel the Minerals Energy</h2>
+<p style="font-size:14px;color:#A8BFA8;margin-top:12px">Warm lighting  ·  Soothing music  ·  Cozy corners  ·  Good company</p>
+</div>
+<canvas id="crystalCanvas"></canvas>
+</section>
+<section class="mc-reviews reveal" id="reviews">
+<div class="mc-section-header">
+<p class="mc-section-eyebrow">What People Say</p>
+<h2 class="mc-section-title">Guest Reviews</h2>
+</div>
+<div class="mc-reviews-overall">
+<div class="mc-big-rating">4.7</div>
+<div class="mc-stars">★★★★★</div>
+<div class="mc-review-count">Based on 1,015 Google Reviews</div>
+</div>
+<div class="mc-reviews-grid">
+<div class="mc-review-card"><div class="mc-reviewer"><div class="mc-avatar">TP</div><div><div class="mc-reviewer-name">Tushar Pande</div><div class="mc-reviewer-meta">Local Guide · 162 reviews</div></div></div><div class="mc-review-stars">★★★★★</div><div class="mc-review-text">"Owner Saumya greeted us personally and explained their no palm oil, no ajinomoto philosophy. A genuinely special place."</div></div>
+<div class="mc-review-card"><div class="mc-reviewer"><div class="mc-avatar">RS</div><div><div class="mc-reviewer-name">Ritik Singh</div><div class="mc-reviewer-meta">Local Guide · 17 reviews</div></div></div><div class="mc-review-stars">★★★★★</div><div class="mc-review-text">"3 people, bill ~₹2500. Great service, kind people, and an exceptionally motivational story behind this cafe."</div></div>
+<div class="mc-review-card"><div class="mc-reviewer"><div class="mc-avatar">AB</div><div><div class="mc-reviewer-name">Anmol Bansal</div><div class="mc-reviewer-meta">Local Guide · 109 reviews</div></div></div><div class="mc-review-stars">★★★★☆</div><div class="mc-review-text">"Food was light on the stomach — we didn't feel bloated at all. Refreshing compared to most cafes. Will return."</div></div>
+</div>
+</section>
+<section class="mc-visit reveal" id="visit">
+<div class="mc-section-header">
+<p class="mc-section-eyebrow">Find Us</p>
+<h2 class="mc-section-title">Visit &amp; Order</h2>
+</div>
+<div class="mc-visit-grid">
+<div>
+<div class="mc-info-row"><span class="mc-info-icon">📍</span><div><div class="mc-info-label">Address</div><div class="mc-info-val">Ground Floor, Starling Mall, UG-03<br/>Sector 104, Noida — 201301</div></div></div>
+<div class="mc-info-row"><span class="mc-info-icon">🕐</span><div><div class="mc-info-label">Hours</div><div class="mc-info-val" style="color:#A8BFA8">Open · Closes at 12 AM</div></div></div>
+<div class="mc-info-row"><span class="mc-info-icon">📞</span><div><div class="mc-info-label">Phone</div><div class="mc-info-val">+91 93553 59135</div></div></div>
+<div class="mc-info-row" style="border:none"><span class="mc-info-icon">💰</span><div><div class="mc-info-label">Price Range</div><div class="mc-info-val">₹400 – ₹1,400 per person</div></div></div>
+</div>
+<div class="mc-cta-block">
+<a class="mc-cta-btn mc-cta-zomato" href="#">🍴 Order on Zomato</a>
+<button class="mc-cta-btn mc-cta-reserve">Reserve a Table</button>
+<a class="mc-cta-btn mc-cta-call" href="tel:+919355359135">📞 Call Now · 93553 59135</a>
+</div>
+</div>
+</section>
+<footer>
+<div><div class="mc-footer-logo">MINERALS CAFE</div><div class="mc-footer-tagline">One Table. Many Cuisines. Endless Smiles.</div></div>
+<div class="mc-footer-right">Starling Mall, Sector 104, Noida<br/>© 2025 Minerals Cafe · Designed as a prototype</div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// HERO PARTICLES
+(function(){
+  const canvas = document.getElementById('heroCanvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, pts = [];
+  function resize(){
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+    pts = [];
+    const n = Math.floor(W / 14);
+    for(let i=0;i<n;i++) pts.push({
+      x:Math.random()*W, y:Math.random()*H,
+      r:Math.random()*1.8+0.3,
+      vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35,
+      a:Math.random()*.55+0.08
+    });
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(const p of pts){
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0)p.x=W; if(p.x>W)p.x=0;
+      if(p.y<0)p.y=H; if(p.y>H)p.y=0;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(200,146,42,${p.a})`; ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize', resize);
+  resize(); draw();
+})();
+
+// THREE.JS CRYSTALS
+(function(){
+  const cc = document.getElementById('crystalCanvas');
+  if(!cc||!THREE) return;
+  const scene = new THREE.Scene();
+  const W = cc.offsetWidth, H = 300;
+  const camera = new THREE.PerspectiveCamera(60, W/H, 0.1, 100);
+  const renderer = new THREE.WebGLRenderer({canvas:cc, antialias:true, alpha:true});
+  renderer.setSize(W, H); renderer.setPixelRatio(window.devicePixelRatio);
+  renderer.setClearColor(0x000000, 0);
+  camera.position.set(0,1,7);
+  scene.add(new THREE.AmbientLight(0xffffff,0.4));
+  const d1 = new THREE.DirectionalLight(0xC8922A,1.3); d1.position.set(3,5,3); scene.add(d1);
+  const d2 = new THREE.DirectionalLight(0xA8BFA8,0.6); d2.position.set(-4,-2,2); scene.add(d2);
+  const mat = c => new THREE.MeshPhongMaterial({color:c,transparent:true,opacity:0.78,shininess:130,specular:new THREE.Color(0xffffff)});
+  const configs = [
+    {p:[-3.5,0,0],s:[.35,1.1,.35],c:0xC8922A},
+    {p:[-2.5,-.4,.5],s:[.25,.75,.25],c:0x1B6B45},
+    {p:[-1.2,.1,-.3],s:[.45,1.4,.45],c:0xC8922A},
+    {p:[0,-.2,.8],s:[.3,.9,.3],c:0xA8BFA8},
+    {p:[1.2,.3,0],s:[.5,1.6,.5],c:0xC8922A},
+    {p:[2.5,-.3,.4],s:[.28,.85,.28],c:0x1B6B45},
+    {p:[3.5,.1,-.2],s:[.4,1.2,.4],c:0xA8BFA8},
+  ];
+  const tops = [];
+  configs.forEach(cfg=>{
+    const g=new THREE.ConeGeometry(1,2.5,6);
+    const m=new THREE.Mesh(g,mat(cfg.c));
+    m.position.set(...cfg.p); m.scale.set(...cfg.s);
+    m.rotation.y=Math.random()*Math.PI; scene.add(m); tops.push(m);
+    const cg=new THREE.ConeGeometry(1,2.5,6);
+    const cm=new THREE.Mesh(cg,mat(cfg.c));
+    cm.position.set(cfg.p[0],cfg.p[1]-cfg.s[1]*1.2,cfg.p[2]);
+    cm.scale.set(cfg.s[0]*.7,cfg.s[1]*.5,cfg.s[2]*.7);
+    cm.rotation.x=Math.PI; cm.rotation.y=Math.random()*Math.PI; scene.add(cm);
+  });
+  let t=0;
+  (function anim(){
+    requestAnimationFrame(anim); t+=.008;
+    tops.forEach((c,i)=>{ c.rotation.y+=.004; c.position.y=configs[i].p[1]+Math.sin(t+i*.8)*.09; });
+    renderer.render(scene,camera);
+  })();
+})();
+
+// SCROLL REVEAL
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.querySelector('.mc-badges').classList.add('visible');
+</script>
+</body>
+</html>

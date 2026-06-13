@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Minerals Cafe — Sector 104, Noida</title>
+<meta name="description" content="Welcome to Minerals Cafe in Starling Mall, Sector 104, Noida. We serve delicious Mexican, Asian, Italian cuisines, and premium coffee, made with clean ingredients, no palm oil, and no ajinomoto."/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=DM+Sans:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+
+<link href="./src/style.css" rel="stylesheet"/>
+<script src="./src/main.js" type="module"></script>
+</head>
+<body>
+<nav class="mc-nav">
+<div class="mc-logo">MINERALS</div>
+<div class="mc-nav-links">
+<a href="#menu">Menu</a>
+<a href="#about">About</a>
+<a href="#reviews">Reviews</a>
+<a href="#visit">Visit</a>
+<button class="mc-btn-nav">Reserve a Table</button>
+</div>
+</nav>
+<section class="mc-hero">
+<div class="mc-hero-bg"></div>
+<canvas id="heroCanvas"></canvas>
+<div class="mc-hero-content">
+<p class="mc-eyebrow">Sector 104, Noida  ·  Starling Mall</p>
+<h1>One Table.<br/><span>Many Cuisines.</span><br/>Endless Smiles.</h1>
+<p class="mc-hero-sub">Clean ingredients, no palm oil, no ajinomoto. A space for everyone — cozy, inclusive, and truly delicious.</p>
+<div class="mc-hero-btns">
+<button class="mc-btn-primary">Reserve a Table</button>
+<button class="mc-btn-outline">View Menu</button>
+</div>
+<div class="mc-hero-stats">
+<div class="mc-stat"><div class="mc-stat-num">4.7★</div><div class="mc-stat-label">Google Rating</div></div>
+<div class="mc-stat"><div class="mc-stat-num">1,015</div><div class="mc-stat-label">Reviews</div></div>
+<div class="mc-stat"><div class="mc-stat-num">12 AM</div><div class="mc-stat-label">Open Until</div></div>
+</div>
+</div>
+</section>
+<div class="mc-badges reveal" id="about">
+<div class="mc-badge-item"><div class="mc-badge-icon">🌿</div><div class="mc-badge-text"><strong>Clean Ingredients</strong>No palm oil · No ajinomoto</div></div>
+<div class="mc-badge-item"><div class="mc-badge-icon">♀</div><div class="mc-badge-text"><strong>Women-Owned</strong>Founded by Saumya</div></div>
+<div class="mc-badge-item"><div class="mc-badge-icon">🏳️‍🌈</div><div class="mc-badge-text"><strong>Inclusive Space</strong>LGBTQ+ friendly</div></div>
+</div>
+<div class="mc-offer reveal">
+<div class="mc-offer-left">
+<div class="mc-offer-badge">50% OFF</div>
+<div>
+<div class="mc-offer-title">🎓 Student Days — Show your Student ID</div>
+<div class="mc-offer-sub">Valid Mon–Sun  ·  11 AM – 8 PM  ·  All items</div>
+</div>
+</div>
+<button class="mc-btn-dark">Claim Offer</button>
+</div>
+<section class="mc-section reveal" id="menu">
+<div class="mc-section-header">
+<p class="mc-section-eyebrow">What We Serve</p>
+<h2 class="mc-section-title">Menu Highlights</h2>
+</div>
+<div class="mc-menu-grid">
+<div class="mc-card"><img alt="Burrito Bowl" src="./src/assets/images/burrito_bowl.png" loading="lazy" width="300" height="200"/><div class="mc-card-body"><div class="mc-card-tag">Mexican</div><div class="mc-card-name">Burrito Bowl</div><div class="mc-card-desc">Grains, fresh salsa, sour cream &amp; guac</div></div></div>
+<div class="mc-card"><img alt="Pesto Spaghetti" src="./src/assets/images/pesto_spaghetti.png" loading="lazy" width="300" height="200"/><div class="mc-card-body"><div class="mc-card-tag">Pasta</div><div class="mc-card-name">Pesto Spaghetti</div><div class="mc-card-desc">Basil pesto, parmesan, cherry tomatoes</div></div></div>
+<div class="mc-card"><img alt="Avocado Toast" src="./src/assets/images/avocado_toast.png" loading="lazy" width="300" height="200"/><div class="mc-card-body"><div class="mc-card-tag">Brunch</div><div class="mc-card-name">Avocado Toast</div><div class="mc-card-desc">Sourdough, smashed avo, poached egg</div></div></div>
+<div class="mc-card"><img alt="Red Thai Curry" src="./src/assets/images/red_thai_curry.png" loading="lazy" width="300" height="200"/><div class="mc-card-body"><div class="mc-card-tag">Asian</div><div class="mc-card-name">Red Thai Curry</div><div class="mc-card-desc">Coconut milk, lemongrass, jasmine rice</div></div></div>
+<div class="mc-card"><img alt="Cappuccino" src="./src/assets/images/cappuccino.png" loading="lazy" width="300" height="200"/><div class="mc-card-body"><div class="mc-card-tag">Coffee</div><div class="mc-card-name">Cappuccino</div><div class="mc-card-desc">Single origin espresso, velvety microfoam</div></div></div>
+<div class="mc-card"><img alt="Waffles" src="./src/assets/images/waffles.png" loading="lazy" width="300" height="200"/><div class="mc-card-body"><div class="mc-card-tag">Dessert</div><div class="mc-card-name">Waffles</div><div class="mc-card-desc">Belgian waffles, maple syrup, fresh berries</div></div></div>
+</div>
+</section>
+<section class="mc-crystals reveal">
+<div class="mc-section-header">
+<p class="mc-section-eyebrow">The Vibe</p>
+<h2 class="mc-section-title">Feel the Minerals Energy</h2>
+<p style="font-size:14px;color:#A8BFA8;margin-top:12px">Warm lighting  ·  Soothing music  ·  Cozy corners  ·  Good company</p>
+</div>
+<canvas id="crystalCanvas"></canvas>
+</section>
+<section class="mc-reviews reveal" id="reviews">
+<div class="mc-section-header">
+<p class="mc-section-eyebrow">What People Say</p>
+<h2 class="mc-section-title">Guest Reviews</h2>
+</div>
+<div class="mc-reviews-overall">
+<div class="mc-big-rating">4.7</div>
+<div class="mc-stars">★★★★★</div>
+<div class="mc-review-count">Based on 1,015 Google Reviews</div>
+</div>
+<div class="mc-reviews-grid">
+<div class="mc-review-card"><div class="mc-reviewer"><div class="mc-avatar">TP</div><div><div class="mc-reviewer-name">Tushar Pande</div><div class="mc-reviewer-meta">Local Guide · 162 reviews</div></div></div><div class="mc-review-stars">★★★★★</div><div class="mc-review-text">"Owner Saumya greeted us personally and explained their no palm oil, no ajinomoto philosophy. A genuinely special place."</div></div>
+<div class="mc-review-card"><div class="mc-reviewer"><div class="mc-avatar">RS</div><div><div class="mc-reviewer-name">Ritik Singh</div><div class="mc-reviewer-meta">Local Guide · 17 reviews</div></div></div><div class="mc-review-stars">★★★★★</div><div class="mc-review-text">"3 people, bill ~₹2500. Great service, kind people, and an exceptionally motivational story behind this cafe."</div></div>
+<div class="mc-review-card"><div class="mc-reviewer"><div class="mc-avatar">AB</div><div><div class="mc-reviewer-name">Anmol Bansal</div><div class="mc-reviewer-meta">Local Guide · 109 reviews</div></div></div><div class="mc-review-stars">★★★★☆</div><div class="mc-review-text">"Food was light on the stomach — we didn't feel bloated at all. Refreshing compared to most cafes. Will return."</div></div>
+</div>
+</section>
+<section class="mc-visit reveal" id="visit">
+<div class="mc-section-header">
+<p class="mc-section-eyebrow">Find Us</p>
+<h2 class="mc-section-title">Visit &amp; Order</h2>
+</div>
+<div class="mc-visit-grid">
+<div>
+<div class="mc-info-row"><span class="mc-info-icon">📍</span><div><div class="mc-info-label">Address</div><div class="mc-info-val">Ground Floor, Starling Mall, UG-03<br/>Sector 104, Noida — 201301</div></div></div>
+<div class="mc-info-row"><span class="mc-info-icon">🕐</span><div><div class="mc-info-label">Hours</div><div class="mc-info-val" style="color:#A8BFA8">Open · Closes at 12 AM</div></div></div>
+<div class="mc-info-row"><span class="mc-info-icon">📞</span><div><div class="mc-info-label">Phone</div><div class="mc-info-val">+91 93553 59135</div></div></div>
+<div class="mc-info-row" style="border:none"><span class="mc-info-icon">💰</span><div><div class="mc-info-label">Price Range</div><div class="mc-info-val">₹400 – ₹1,400 per person</div></div></div>
+</div>
+<div class="mc-cta-block">
+<a class="mc-cta-btn mc-cta-zomato" href="#">🍴 Order on Zomato</a>
+<button class="mc-cta-btn mc-cta-reserve">Reserve a Table</button>
+<a class="mc-cta-btn mc-cta-call" href="tel:+919355359135">📞 Call Now · 93553 59135</a>
+</div>
+</div>
+</section>
+<footer>
+<div><div class="mc-footer-logo">MINERALS CAFE</div><div class="mc-footer-tagline">One Table. Many Cuisines. Endless Smiles.</div></div>
+<div class="mc-footer-right">Starling Mall, Sector 104, Noida<br/>© 2025 Minerals Cafe · Designed as a prototype</div>
+</footer>
+
+
+</body>
+</html>
