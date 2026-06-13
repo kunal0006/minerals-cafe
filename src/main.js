@@ -1,5 +1,3 @@
-import * as THREE from 'three';
-
 // HERO PARTICLES
 (function(){
   const canvas = document.getElementById('heroCanvas');
@@ -31,143 +29,6 @@ import * as THREE from 'three';
   }
   window.addEventListener('resize', resize);
   resize(); draw();
-})();
-
-// THREE.JS CRYSTALS
-(function(){
-  const cc = document.getElementById('crystalCanvas');
-  if(!cc) return;
-
-  const scene = new THREE.Scene();
-  const W = cc.offsetWidth;
-  const H = 350;
-
-  const camera = new THREE.PerspectiveCamera(50, W/H, 0.1, 100);
-  camera.position.set(0, 0, 7.5);
-
-  const renderer = new THREE.WebGLRenderer({canvas:cc, antialias:true, alpha:true});
-  renderer.setSize(W, H);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setClearColor(0x000000, 0);
-
-  // Lights
-  scene.add(new THREE.AmbientLight(0xffffff, 0.5));
-  
-  const d1 = new THREE.DirectionalLight(0xC8922A, 1.8);
-  d1.position.set(5, 5, 5);
-  scene.add(d1);
-
-  const d2 = new THREE.DirectionalLight(0xA8BFA8, 1.0);
-  d2.position.set(-5, -3, 3);
-  scene.add(d2);
-
-  const p1 = new THREE.PointLight(0xffffff, 1.5, 15);
-  p1.position.set(0, 2, 4);
-  scene.add(p1);
-
-  // Premium glass crystal material
-  const mat = c => new THREE.MeshPhysicalMaterial({
-    color: c,
-    transparent: true,
-    opacity: 0.85,
-    roughness: 0.1,
-    metalness: 0.1,
-    transmission: 0.6,
-    ior: 1.55,
-    thickness: 1.2,
-    specularIntensity: 1.0,
-    clearcoat: 0.4,
-    clearcoatRoughness: 0.1,
-    side: THREE.DoubleSide
-  });
-
-  const configs = [
-    {p:[-3.5, 0.2, 0], s:[.35, 1.1, .35], c:0xC8922A},
-    {p:[-2.5, -0.3, 0.5], s:[.25, .75, .25], c:0x1B6B45},
-    {p:[-1.2, 0.3, -0.3], s:[.45, 1.4, .45], c:0xC8922A},
-    {p:[0, -0.1, 0.8], s:[.3, .9, .3], c:0xA8BFA8},
-    {p:[1.2, 0.4, 0], s:[.5, 1.6, .5], c:0xC8922A},
-    {p:[2.5, -0.2, 0.4], s:[.28, .85, .28], c:0x1B6B45},
-    {p:[3.5, 0.3, -0.2], s:[.4, 1.2, .4], c:0xA8BFA8},
-  ];
-
-  const crystalGroups = [];
-
-  configs.forEach(cfg => {
-    const group = new THREE.Group();
-    group.position.set(cfg.p[0], cfg.p[1], cfg.p[2]);
-
-    // Top cone (pointing up)
-    const g = new THREE.ConeGeometry(1, 2.5, 6);
-    const m = new THREE.Mesh(g, mat(cfg.c));
-    m.scale.set(cfg.s[0], cfg.s[1], cfg.s[2]);
-    m.position.set(0, 0, 0);
-    m.rotation.y = Math.random() * Math.PI;
-    group.add(m);
-
-    // Bottom cone (pointing down, connected at base)
-    const cg = new THREE.ConeGeometry(1, 2.5, 6);
-    const cm = new THREE.Mesh(cg, mat(cfg.c));
-    cm.scale.set(cfg.s[0] * 0.9, cfg.s[1] * 0.7, cfg.s[2] * 0.9);
-    cm.position.set(0, -cfg.s[1] * 1.25, 0);
-    cm.rotation.x = Math.PI;
-    cm.rotation.y = Math.random() * Math.PI;
-    group.add(cm);
-
-    scene.add(group);
-    crystalGroups.push({
-      group: group,
-      baseY: cfg.p[1],
-      rotationSpeed: 0.004 + Math.random() * 0.004,
-      floatPhase: Math.random() * Math.PI * 2
-    });
-  });
-
-  // Mouse movement effect
-  const mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
-  window.addEventListener('mousemove', (e) => {
-    const rect = cc.getBoundingClientRect();
-    if (e.clientX >= rect.left && e.clientX <= rect.right &&
-        e.clientY >= rect.top && e.clientY <= rect.bottom) {
-      mouse.targetX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      mouse.targetY = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-    } else {
-      mouse.targetX = 0;
-      mouse.targetY = 0;
-    }
-  });
-
-  function resize() {
-    const w = cc.parentNode.offsetWidth || cc.offsetWidth;
-    camera.aspect = w / H;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, H);
-  }
-  window.addEventListener('resize', resize);
-  resize();
-
-  let t = 0;
-  function anim(){
-    requestAnimationFrame(anim);
-    t += 0.008;
-
-    // Interpolate mouse coordinates
-    mouse.x += (mouse.targetX - mouse.x) * 0.05;
-    mouse.y += (mouse.targetY - mouse.y) * 0.05;
-
-    // Tilt scene slightly based on mouse
-    scene.rotation.y = mouse.x * 0.25;
-    scene.rotation.x = -mouse.y * 0.15;
-
-    // Rotate and float crystal groups
-    crystalGroups.forEach((cg, i) => {
-      cg.group.rotation.y += cg.rotationSpeed;
-      cg.group.position.y = cg.baseY + Math.sin(t + cg.floatPhase) * 0.12;
-    });
-
-    renderer.render(scene, camera);
-  }
-  anim();
 })();
 
 // SCROLL REVEAL
@@ -203,4 +64,49 @@ if (badges) badges.classList.add('visible');
       card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
     });
   });
+})();
+
+// REVIEWS CAROUSEL INTEGRATION
+(function(){
+  const REVIEWS = [
+    { name:"Tushar Pande",   initials:"TP", rating:5, role:"Local Guide · 162 reviews", text:"Owner Saumya greeted us personally and explained that food is made without palm oil and ajinomoto. A genuinely special place with heart." },
+    { name:"Ritik Singh",    initials:"RS", rating:5, role:"Local Guide · 17 reviews",  text:"3 people — bill around ₹2500. Great service, kind people, and an exceptionally motivational story behind this cafe. Will return!" },
+    { name:"Anmol Bansal",   initials:"AB", rating:4, role:"Local Guide · 109 reviews", text:"Food was light on stomach and we definitely didn't feel bloated. Refreshing compared to most cafes. Overall a good experience." },
+    { name:"Priya Sharma",   initials:"PS", rating:5, role:"Local Guide · 43 reviews",  text:"Ordered the burrito bowl and red thai curry — both were absolutely delicious. The ambience with soothing music is perfect for a chill evening." },
+    { name:"Arjun Mehta",    initials:"AM", rating:5, role:"34 reviews",                text:"Came here with college friends and used the student discount. Flat 50% off is a steal! Pesto spaghetti and cappuccino were perfection." },
+    { name:"Neha Gupta",     initials:"NG", rating:5, role:"Local Guide · 78 reviews",  text:"Great food with awesome service and nice ambience with light soothing music. The avocado toast was fresh. Highly recommend!" },
+    { name:"Karan Verma",    initials:"KV", rating:5, role:"22 reviews",                text:"Ordered pizza, pasta, rara chicken, and an Indian platter. Everything cooked fresh without artificial additives. Rare to find in Noida!" },
+    { name:"Simran Kaur",    initials:"SK", rating:5, role:"Local Guide · 55 reviews",  text:"We had the burrito bowl, red thai curry and waffles. Portions are generous and taste is authentic. Beautiful interiors too!" },
+    { name:"Rahul Joshi",    initials:"RJ", rating:4, role:"Local Guide · 91 reviews",  text:"The beetroot tikki was surprisingly good — earthy, crispy and not too heavy. Love that they don't use palm oil. More cafes should do this." },
+    { name:"Divya Nair",     initials:"DN", rating:5, role:"18 reviews",                text:"Women-owned and LGBTQ+ friendly — felt so welcome the moment we walked in. Cozy space, warm staff, genuinely clean and tasty food." }
+  ];
+
+  function starsHtml(n) { return '★'.repeat(n) + (n < 5 ? '☆'.repeat(5-n) : ''); }
+
+  function buildCard(r) {
+    return `<div class="mc-rcard">
+      <div class="mc-rcard-top">
+        <div class="mc-rcard-avatar">${r.initials}</div>
+        <div>
+          <div class="mc-rcard-name">${r.name}</div>
+          <div class="mc-rcard-role">${r.role}</div>
+        </div>
+      </div>
+      <div class="mc-rcard-stars">${starsHtml(r.rating)}</div>
+      <span class="mc-rcard-quote">"</span>
+      <div class="mc-rcard-text">${r.text}</div>
+    </div>`;
+  }
+
+  const t1 = document.getElementById('track1');
+  const t2 = document.getElementById('track2');
+  if (!t1 || !t2) return;
+
+  const half = Math.ceil(REVIEWS.length / 2);
+  const row1 = REVIEWS.slice(0, half);
+  const row2 = REVIEWS.slice(half);
+
+  // Duplicate 3x for seamless infinite loop
+  [...row1, ...row1, ...row1].forEach(r => t1.insertAdjacentHTML('beforeend', buildCard(r)));
+  [...row2, ...row2, ...row2].forEach(r => t2.insertAdjacentHTML('beforeend', buildCard(r)));
 })();
